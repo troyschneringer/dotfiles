@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "agent-rules": {
+      "source": {
+        "source": "github",
+        "repo": "OWNER/agent-rules"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "agent-rules@agent-rules": true
+  }
+}

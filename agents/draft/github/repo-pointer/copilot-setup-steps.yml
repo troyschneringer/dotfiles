@@ -1,0 +1,27 @@
+# UNTESTED. See README.md in this directory.
+#
+# Runs before the Copilot agent starts. Fetches the shared agent rules and puts
+# the skills where Copilot looks for personal skills.
+
+name: Copilot setup steps
+
+on: workflow_dispatch
+
+jobs:
+  # The job must have this name.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch agent rules
+        uses: actions/checkout@v4
+        with:
+          repository: OWNER/agent-rules
+          path: .agent-rules-checkout
+
+      - name: Install rules outside the working tree
+        run: |
+          mv .agent-rules-checkout "$HOME/.agent-rules"
+          mkdir -p "$HOME/.copilot/skills"
+          cp -R "$HOME/.agent-rules/skills/." "$HOME/.copilot/skills/"
