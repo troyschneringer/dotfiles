@@ -29,9 +29,6 @@ Never:
 - Change remote data: databases, buckets, queues, secrets.
 - Read or print secret values, tokens, or private keys.
 - Force push, delete branches or tags, or rewrite history.
-- Start a workflow by hand, or create releases.
-- Rerun CI unless a human told you to. Never rerun a failing check hoping it
-  passes. Find out why it failed first.
 - Edit agent configuration, workflows that deploy, or these rules.
 - Work around a blocked action. Denied stays denied. Explain what you needed
   and stop.

@@ -52,7 +52,7 @@ The prompt is the backstop working.
 In the order they appear in `settings.json`:
 
 - **Git:** read, branch, stage, commit, push to `origin`.
-- **GitHub:** read and write PRs and issues. Read runs and workflows.
+- **GitHub:** read and write PRs and issues. Read and rerun CI runs.
 - **Checks:** `test`, `lint`, `typecheck`, and `build` for npm, pnpm, and yarn,
   plus the Go, Rust, and Python equivalents.
 - **Cloud, read-only:** `describe`, `list`, and `get` calls.
@@ -71,8 +71,8 @@ In the order they appear in `settings.json`:
 - **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
   deleting branches and tags.
 - **Force pushes and skipped hooks:** `--force`, `--delete`, `--no-verify`.
-- **GitHub:** approving a PR, merging past branch protection, running
-  workflows, releases, secrets, and `gh api` calls that write.
+- **GitHub:** approving a PR, merging past branch protection, releases,
+  secrets, and `gh api` calls that write.
 - **Reading secrets:** cloud secret stores, tokens, and credentials.
 - **Changing cloud resources:** create, delete, update, and the like.
 - **Changing infrastructure:** `terraform apply` and state changes, Pulumi, CDK.
@@ -81,7 +81,7 @@ In the order they appear in `settings.json`:
 - **Secret files:** `.env`, SSH keys, cloud credential files.
 - **Its own config:** the rules, settings, and skills in `~/.claude`.
 
-## Merging and rerunning CI
+## Merging
 
 `gh pr merge` is in neither list, so it always asks. The rules let an agent
 merge when you tell it to, and the prompt is you confirming it. Don't add it to
@@ -89,10 +89,6 @@ merge when you tell it to, and the prompt is you confirming it. Don't add it to
 what you said.
 
 `gh pr merge --admin` is denied. It skips branch protection.
-
-`gh run rerun` works the same way: it asks, and you confirm. Starting a workflow
-by hand with `gh workflow run` stays denied, because that's how deployments and
-releases get started.
 
 ## Other settings
 
