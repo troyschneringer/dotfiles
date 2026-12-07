@@ -21,7 +21,7 @@ Never:
 - Read or print secret values, tokens, or private keys.
 - Force push, delete branches or tags, or rewrite history.
 - Trigger or rerun workflows, or create releases.
-- Edit agent configuration, hooks, workflows that deploy, or these rules.
+- Edit agent configuration, workflows that deploy, or these rules.
 - Work around a blocked action. Denied stays denied. Explain what you needed
   and stop.
 

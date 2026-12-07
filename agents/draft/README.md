@@ -5,15 +5,12 @@ Rules, guardrails, and skills for coding agents.
 | Path | What it is |
 |---|---|
 | `agents.md` | The rules every session loads: guardrails, workflow, code principles. |
-| `settings.json` | Permissions and hook wiring for Claude Code. |
-| `SETTINGS.md` | How the permissions and hooks work, and how to change them. |
-| `hooks/` | One script: blocks a commit when lint, typecheck, build, or test fail. |
+| `settings.json` | What an agent is allowed and denied in Claude Code. |
+| `SETTINGS.md` | How the permissions work, and how to change them. |
 | `skills/` | `tdd`, `refactoring`, `design-principles`, `review-and-fix`. |
 | `github/` | Setup for agents that run in GitHub. |
 
 ## Install on your machine
-
-Needs Node 20 or newer for the commit hook.
 
 Link the files into `~/.claude`. Use absolute paths. A relative link breaks
 without telling you.
@@ -23,7 +20,6 @@ RULES="$(pwd)"   # run from this directory
 
 ln -sfn "$RULES/agents.md"     ~/.claude/CLAUDE.md
 ln -sfn "$RULES/settings.json" ~/.claude/settings.json
-ln -sfn "$RULES/hooks"         ~/.claude/hooks
 
 mkdir -p ~/.claude/skills
 for skill in "$RULES"/skills/*/; do
@@ -39,10 +35,8 @@ means no guardrails, and nothing warns you.
 
 ## Install as a plugin
 
-This directory is also a Claude Code plugin, carrying the hooks and skills. Use
-it for teammates, or anywhere you'd rather not link files.
-
-Use links or the plugin, not both. With both, the commit hook runs twice.
+This directory is also a Claude Code plugin, carrying the skills. Use it for
+teammates, or anywhere you'd rather not link files.
 
 The plugin doesn't carry `agents.md` or the permission lists in `settings.json`.
 Those still need linking or copying.
@@ -55,12 +49,6 @@ how to do that safely.
 Agents are denied edits to the installed copies in `~/.claude`. If those are
 links into this directory, an agent working here can still edit the real files,
 so review every change to this directory like any other code.
-
-To test the commit hook:
-
-```sh
-cd hooks && npm test
-```
 
 ## Agents in GitHub
 

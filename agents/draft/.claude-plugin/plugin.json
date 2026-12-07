@@ -1,5 +1,5 @@
 {
   "name": "agent-rules",
-  "description": "A commit check hook, and skills for TDD, refactoring, design, and review.",
+  "description": "Skills for TDD, refactoring, design, and review.",
   "version": "0.1.0"
 }

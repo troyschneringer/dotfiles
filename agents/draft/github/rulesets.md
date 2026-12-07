@@ -23,7 +23,6 @@ Add a `CODEOWNERS` entry so that changes to these need a named person's review:
 ```
 /AGENTS.md              @OWNER/maintainers
 /.claude/               @OWNER/maintainers
-/.github/hooks/         @OWNER/maintainers
 /.github/workflows/     @OWNER/maintainers
 ```
 

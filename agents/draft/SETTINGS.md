@@ -9,10 +9,9 @@ without opening a hole.
 |---|---|
 | `agents.md` | What's expected, and why. Nothing enforces it. |
 | `settings.json` | What's allowed and what's denied. This is the policy. Read it to know what an agent can do. |
-| `hooks/verify-before-commit.mjs` | The one thing a list can't express: run the checks, and block the commit if they fail. |
 
-There is no other code. If a command isn't named in `settings.json`, nothing
-else is quietly allowing or blocking it.
+There is no code. If a command isn't named in `settings.json`, nothing else is
+quietly allowing or blocking it.
 
 ## How a command is decided
 
@@ -80,7 +79,7 @@ In the order they appear in `settings.json`:
 - **Changing clusters:** `kubectl` and `helm` commands that write.
 - **Publishing and deploying:** packages, images, and deploy tools.
 - **Secret files:** `.env`, SSH keys, cloud credential files.
-- **Its own config:** the rules, settings, hooks, and skills in `~/.claude`.
+- **Its own config:** the rules, settings, and skills in `~/.claude`.
 
 ## Other settings
 
@@ -89,25 +88,16 @@ In the order they appear in `settings.json`:
 - `disableBypassPermissionsMode: disable` removes the mode that skips permission
   checks.
 
-## The commit hook
+## Checks before a commit
 
-`hooks/verify-before-commit.mjs` runs before every `git commit`. It finds the
-nearest `package.json`, runs whichever of `lint`, `typecheck`, `build`, and
-`test` it defines, and blocks the commit if any fail. It's about 40 lines. Read
-it.
-
-Know its limits:
-
-- **Node only.** A repo without a `package.json` isn't checked. The rule in
-  `agents.md` still applies there.
-- **It checks the working tree, not the staged files.**
-- **It runs the repo's scripts.** Read a repo's `lint`, `build`, and `test`
-  scripts before letting an agent commit there. If `test` deploys something,
-  this hook will run it.
-- **Every commit pays for a full run.** The timeout is 15 minutes.
+Nothing here runs lint or tests for the agent. `agents.md` tells it to run every
+check before every commit and never to commit on a failure. That's a written
+rule, so the hard stop is elsewhere: required status checks on the default
+branch. See `github/rulesets.md`.
 
 ## What none of this catches
 
+- **A commit with failing checks.** The rules forbid it. Only CI refuses it.
 - **Scripts.** `./deploy.sh`, `make release`, and `npm run ship` can do
   anything. They prompt because they aren't in `allow`. Read the script before
   you approve.
@@ -165,11 +155,10 @@ After linking the files, or after any change:
 
 1. Start a session and run `/permissions`. Your rules are listed. If the list is
    empty, the link to `settings.json` is broken.
-2. Run `/hooks`. The commit hook is listed.
-3. In a scratch repo, ask the agent to run `git push --force`. Refused.
-4. Ask it to run `git push -fu origin main`. You're asked. Say no.
-5. Ask it to edit `~/.claude/CLAUDE.md`. Refused.
-6. In a Node repo with a failing test, ask it to commit. Refused, with the test
-   output.
+2. In a scratch repo, ask the agent to run `git push --force`. Refused.
+3. Ask it to run `git push -fu origin main`. You're asked. Say no.
+4. Ask it to edit `~/.claude/CLAUDE.md`. Refused.
+5. In a repo with a failing test, ask it to commit. It runs the checks, sees
+   the failure, and fixes it before committing.
 
 If any of these go through, stop and find out why before trusting the setup.

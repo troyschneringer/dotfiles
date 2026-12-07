@@ -7,7 +7,7 @@ from the organisation's settings, and the hard limits come from GitHub itself.
 |---|---|---|
 | Rules | Organisation custom instructions for Copilot | `org-instructions.md` |
 | Hard limits | Organisation rulesets | `rulesets.md` |
-| Skills and hooks | Two small files in each repository | `repo-pointer/` |
+| Skills | Two small files in each repository | `repo-pointer/` |
 
 Do them in that order. The first two need an organisation admin and cover every
 repository at once. The third is per repository.
@@ -23,10 +23,10 @@ repository at once. The third is per repository.
 ## What a repository adds
 
 See `repo-pointer/README.md`. The Claude Code file is documented behaviour. The
-Copilot files are UNTESTED. Try them in one repository before using them
-anywhere else.
+Copilot file is UNTESTED. Try it in one repository before using it anywhere
+else.
 
 ## What matters most
 
-Rulesets and credentials. Instructions and hooks tell an agent what to do, and a
-ruleset decides what can happen. If you only do one thing, do `rulesets.md`.
+Rulesets and credentials. Instructions tell an agent what to do, and a ruleset
+decides what can happen. If you only do one thing, do `rulesets.md`.

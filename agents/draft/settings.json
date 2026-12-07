@@ -306,23 +306,7 @@
       "Read(~/.config/gcloud/**)",
       "Edit(~/.claude/settings.json)",
       "Edit(~/.claude/CLAUDE.md)",
-      "Edit(~/.claude/hooks/**)",
       "Edit(~/.claude/skills/**)"
-    ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "Bash(git commit *)",
-            "command": "node \"$HOME/.claude/hooks/verify-before-commit.mjs\"",
-            "timeout": 900
-          }
-        ]
-      }
     ]
   }
 }
