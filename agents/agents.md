@@ -53,8 +53,8 @@ protected. A name with "test" or "dev" in it proves nothing.
   telling you.
 - Read the workflows first. Say what the merge will trigger, such as a
   production deployment, before you merge.
-- Every required check is green and the PR is approved. Never merge past a
-  failing check, a missing review, or branch protection.
+- Every required check is green and every required review is in. Never merge
+  past a failing check, a missing review, or branch protection.
 - If the merge is refused, stop and say why. Don't look for another way in.
 
 ### No workarounds
