@@ -1,0 +1,5 @@
+{
+  "name": "agent-rules",
+  "description": "Skills for TDD, refactoring, design, and review.",
+  "version": "0.1.0"
+}
