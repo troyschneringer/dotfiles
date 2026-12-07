@@ -71,8 +71,8 @@ In the order they appear in `settings.json`:
 - **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
   deleting branches and tags.
 - **Force pushes and skipped hooks:** `--force`, `--delete`, `--no-verify`.
-- **GitHub:** merging or approving a PR, running workflows, releases, secrets,
-  and `gh api` calls that write.
+- **GitHub:** approving a PR, merging past branch protection, running
+  workflows, releases, secrets, and `gh api` calls that write.
 - **Reading secrets:** cloud secret stores, tokens, and credentials.
 - **Changing cloud resources:** create, delete, update, and the like.
 - **Changing infrastructure:** `terraform apply` and state changes, Pulumi, CDK.
@@ -80,6 +80,15 @@ In the order they appear in `settings.json`:
 - **Publishing and deploying:** packages, images, and deploy tools.
 - **Secret files:** `.env`, SSH keys, cloud credential files.
 - **Its own config:** the rules, settings, and skills in `~/.claude`.
+
+## Merging
+
+`gh pr merge` is in neither list, so it always asks. The rules let an agent
+merge when you tell it to, and the prompt is you confirming it. Don't add it to
+`allow`: then the only thing between an agent and a merge is its own reading of
+what you said.
+
+`gh pr merge --admin` is denied. It skips branch protection.
 
 ## Other settings
 

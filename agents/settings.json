@@ -161,7 +161,7 @@
       "Bash(git commit -n *)",
       "Bash(git commit * -n *)",
       "Bash(git merge *--no-verify*)",
-      "Bash(gh pr merge *)",
+      "Bash(gh pr merge *--admin*)",
       "Bash(gh pr review *--approve*)",
       "Bash(gh workflow run *)",
       "Bash(gh workflow enable *)",
