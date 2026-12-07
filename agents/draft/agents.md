@@ -19,7 +19,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Run `terraform fmt`, `validate`, `plan`, `show`, `output`, and read-only state
   commands, after checking the backend, the workspace, and any external data
   sources for side effects.
-- Write infrastructure and migration changes as patches for a human to apply.
+- Write Terraform, other infrastructure code, and migrations. A human reviews
+  and applies them.
 
 ### Never
 
@@ -63,7 +64,7 @@ protected. A name with "test" or "dev" in it proves nothing.
 6. Never get to green by skipping hooks, disabling a lint rule, or weakening,
    skipping, or deleting a test.
 7. If something was already failing before you started, stop and tell me.
-8. Keep refactoring and behaviour changes in separate commits. Use the
+8. Keep refactoring and behavior changes in separate commits. Use the
    `refactoring` skill.
 9. When the work is complete, run the `review-and-fix` skill. It isn't done
    until the review is clean and every check passes.
@@ -73,7 +74,7 @@ protected. A name with "test" or "dev" in it proves nothing.
 
 - Give each function, class, and module one reason to change.
 - Depend on interfaces, not implementations. Pass dependencies in.
-- Add behaviour by adding code, not by editing code that works.
+- Add behavior by adding code, not by editing code that works.
 - Say each thing once. On the third copy, extract it.
 - Keep functions small and name them for what they do. If it needs a comment to
   explain what it does, rename or split it.
@@ -88,7 +89,7 @@ protected. A name with "test" or "dev" in it proves nothing.
 
 Load the skill before you start that kind of work.
 
-- `tdd`: any change in behaviour.
-- `refactoring`: any change in structure that keeps behaviour the same.
+- `tdd`: any change in behavior.
+- `refactoring`: any change in structure that keeps behavior the same.
 - `design-principles`: a new module or interface, or choosing a pattern.
 - `review-and-fix`: before you call anything done.

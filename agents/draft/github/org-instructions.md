@@ -1,6 +1,6 @@
-# Organisation instructions for Copilot
+# Organization instructions for Copilot
 
-Paste the text below into the organisation's Copilot custom instructions. It's
+Paste the text below into the organization's Copilot custom instructions. It's
 `agents.md` cut down to what applies to an agent working in GitHub. If there's
 room, paste all of `agents.md` instead.
 
@@ -11,12 +11,14 @@ Keep the two in step. When `agents.md` changes, update this.
 Production, staging, shared services, and anything you can't identify are
 protected. A name with "test" or "dev" in it proves nothing.
 
+You can write Terraform, other infrastructure code, and migrations, and open a
+PR for them. A human reviews and applies them.
+
 Never:
 
 - Merge a PR, or approve one. Humans merge.
 - Deploy, publish, release, or change infrastructure, DNS, IAM, or networking.
 - Run `terraform apply`, `destroy`, `import`, or anything that changes state.
-  Write infrastructure and migration changes as code for a human to apply.
 - Change remote data: databases, buckets, queues, secrets.
 - Read or print secret values, tokens, or private keys.
 - Force push, delete branches or tags, or rewrite history.
@@ -40,7 +42,7 @@ Workflow:
    NOT commit. Fix it first.
 6. Never get to green by disabling a lint rule, or weakening, skipping, or
    deleting a test.
-7. Keep refactoring and behaviour changes in separate commits. A refactor that
+7. Keep refactoring and behavior changes in separate commits. A refactor that
    goes beyond the files the task touches gets its own PR.
 8. When the work is complete, review the whole diff, fix what you find, and
    run the checks again. Then mark the PR ready and stop.

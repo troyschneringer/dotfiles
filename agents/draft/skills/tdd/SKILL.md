@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-driven development. Use for any change in behaviour - a new feature, a bug fix, or a change to how existing code behaves - and before touching code that has no tests. Covers red-green-refactor, writing missing tests first, and committing in small steps.
+description: Test-driven development. Use for any change in behavior - a new feature, a bug fix, or a change to how existing code behaves - and before touching code that has no tests. Covers red-green-refactor, writing missing tests first, and committing in small steps.
 ---
 
 # Test-driven development
@@ -9,7 +9,7 @@ No production code without a failing test that asks for it.
 
 ## The loop
 
-1. **Red.** Write one small test for the next piece of behaviour. Run it. Watch
+1. **Red.** Write one small test for the next piece of behavior. Run it. Watch
    it fail.
 2. **Green.** Write the least code that makes it pass. Run everything.
 3. **Refactor.** Clean up the code and the test while everything stays green.
@@ -21,29 +21,29 @@ too big. Back up and pick a smaller one.
 ## Red
 
 - Write ONE failing test at a time.
-- Test behaviour through the public interface. Don't test private functions or
+- Test behavior through the public interface. Don't test private functions or
   how the code is arranged inside.
 - Name the test for what the code should do: `rejects an expired token`, not
   `test token 2`.
-- Run it and read the failure. It must fail because the behaviour is missing. A
+- Run it and read the failure. It must fail because the behavior is missing. A
   typo, a bad import, or a broken setup is the wrong reason. Fix the test until
   the failure is the one you meant.
-- A test that passes the first time proves nothing. Either the behaviour already
+- A test that passes the first time proves nothing. Either the behavior already
   exists or the test can't fail. Find out which.
 
 ## Green
 
 - Write the simplest code that passes. Hard-coding the answer is fine if no test
   asks for more yet. The next test will.
-- Don't add behaviour that no test asks for.
+- Don't add behavior that no test asks for.
 - Run the whole suite, not only the new test.
 
 ## Refactor
 
 - Only when green.
 - Remove duplication, fix names, split what got too long. Clean the tests too.
-- Change structure, not behaviour. If a test needs to change, you changed
-  behaviour.
+- Change structure, not behavior. If a test needs to change, you changed
+  behavior.
 - Run the tests after every change. For anything beyond a quick tidy, use the
   `refactoring` skill.
 
@@ -51,7 +51,7 @@ too big. Back up and pick a smaller one.
 
 Before you change it:
 
-1. Write tests that pin down what it does today, including behaviour that looks
+1. Write tests that pin down what it does today, including behavior that looks
    wrong. These are characterization tests.
 2. Run them. They pass against the code as it is.
 3. Commit them on their own, before any other change.
@@ -59,7 +59,7 @@ Before you change it:
    lets you get a test in, and nothing more.
 5. Now start the loop.
 
-Found a bug while pinning behaviour? Don't fix it in passing. Pin what it does
+Found a bug while pinning behavior? Don't fix it in passing. Pin what it does
 today, then fix it in its own loop with its own failing test.
 
 ## Bug fixes
@@ -75,8 +75,8 @@ bug yet.
 
 - Commit at every green. Many small commits, not one large one.
 - Each commit passes lint, build, and test. No exceptions.
-- Keep refactoring commits separate from behaviour commits.
-- The message says what behaviour changed, not which files.
+- Keep refactoring commits separate from behavior commits.
+- The message says what behavior changed, not which files.
 
 ## Tests worth having
 

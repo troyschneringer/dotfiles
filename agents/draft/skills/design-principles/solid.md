@@ -20,7 +20,7 @@ calculation, a renderer, and a repository.
 
 ## Open/closed
 
-Add behaviour by adding code, not by editing code that already works.
+Add behavior by adding code, not by editing code that already works.
 
 **Broken when**
 
@@ -28,7 +28,7 @@ Add behaviour by adding code, not by editing code that already works.
   checks the type.
 - The same conditional appears in several functions.
 
-**Fix:** Replace Conditional with Polymorphism, or pass the varying behaviour
+**Fix:** Replace Conditional with Polymorphism, or pass the varying behavior
 in as a function or a strategy. A new case becomes a new class and nothing else
 changes.
 

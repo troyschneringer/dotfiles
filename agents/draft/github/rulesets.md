@@ -1,6 +1,6 @@
 # Rulesets
 
-Set these at the organisation level so they cover every repository. They apply
+Set these at the organization level so they cover every repository. They apply
 to people and agents alike, and no instruction can talk its way past them.
 
 ## On the default branch

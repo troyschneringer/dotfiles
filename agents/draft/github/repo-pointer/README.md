@@ -38,11 +38,11 @@ It must be on the default branch to take effect.
 
 What to test:
 
-1. Assign Copilot an issue that needs a behaviour change. Does it write the test
+1. Assign Copilot an issue that needs a behavior change. Does it write the test
    first? Does the session log show it loading the `tdd` skill?
 2. Does the fetch step work? A private rules repository needs a token that the
    default one doesn't have.
 
-If the skills don't load, Copilot still gets the rules from the organisation
+If the skills don't load, Copilot still gets the rules from the organization
 instructions, and the rulesets still hold. Remove the file if it doesn't work,
 so nobody assumes it does.

@@ -64,7 +64,7 @@ the problem, never from the pattern.
 
 Read `patterns.md` when you have one of these problems:
 
-- behaviour that varies by type or by case
+- behavior that varies by type or by case
 - objects that are complicated or expensive to create
 - code that must work with an interface it wasn't written for
 - one change that must notify many others
@@ -77,7 +77,7 @@ Read `patterns.md` when you have one of these problems:
   need to fake in tests.
 - Don't add a pattern because the code might need it someday.
 - Don't add a layer that only passes calls through.
-- Don't generalise from one example. Or from two.
+- Don't generalize from one example. Or from two.
 - Don't redesign code the task doesn't touch.
 
 If you can't name the change that the extra structure makes cheaper, leave it

@@ -1,12 +1,12 @@
 ---
 name: refactoring
-description: Safe refactoring, following Martin Fowler's "Refactoring". Use for any change to the structure of code that must keep its behaviour the same - renaming, extracting, moving, splitting, removing duplication, or cleaning up before or after a feature.
+description: Safe refactoring, following Martin Fowler's "Refactoring". Use for any change to the structure of code that must keep its behavior the same - renaming, extracting, moving, splitting, removing duplication, or cleaning up before or after a feature.
 ---
 
 # Refactoring
 
 Refactoring changes how code is built without changing what it does. If the
-behaviour changes, it isn't refactoring.
+behavior changes, it isn't refactoring.
 
 ## Before you start
 
@@ -21,10 +21,10 @@ behaviour changes, it isn't refactoring.
 
 ## Two hats
 
-You're either adding behaviour or refactoring. Never both at once.
+You're either adding behavior or refactoring. Never both at once.
 
-- Refactoring: no new behaviour, no new tests, tests stay green.
-- Adding behaviour: new tests, no restructuring.
+- Refactoring: no new behavior, no new tests, tests stay green.
+- Adding behavior: new tests, no restructuring.
 
 Switch as often as you like. Just know which hat is on, and commit before you
 swap.
@@ -92,7 +92,7 @@ rewrite is the honest answer.
 
 - One refactoring per commit. The message names it: `refactor: extract
   calculateShipping from checkout`.
-- Never put a refactoring and a behaviour change in the same commit.
+- Never put a refactoring and a behavior change in the same commit.
 - A small refactor that the task needs goes in the same PR, in its own commits.
 - A large one gets its own PR. A reviewer should be able to check "nothing
   changed" without also reviewing a feature.
@@ -115,12 +115,12 @@ If callers live outside this repo, stop and ask before removing anything.
   test-first in its own commit.
 - The refactor is growing past what the task needs. Finish the current step,
   commit, and raise the rest as its own piece of work.
-- You're tempted to change a test to make it pass. That means behaviour changed.
+- You're tempted to change a test to make it pass. That means behavior changed.
 
 ## Never
 
 - Refactor on red.
 - Refactor code that has no tests.
-- Change behaviour "while you're in there".
+- Change behavior "while you're in there".
 - Take one big step because the small ones feel slow.
 - Edit a test and the code it covers in the same step.

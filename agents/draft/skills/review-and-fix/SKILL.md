@@ -52,7 +52,7 @@ as a subagent that sees only the diff and the task. Don't review your own work
 from the context that wrote it. Look for:
 
 - **Correctness:** wrong logic, missed edge cases, unhandled errors, races.
-- **Tests:** behaviour with no test, tests that can't fail, tests of internals.
+- **Tests:** behavior with no test, tests that can't fail, tests of internals.
 - **Security:** unchecked input, secrets in code, missing permission checks.
 - **Design:** see the `design-principles` skill.
 - **Scope:** changes the task didn't ask for.
@@ -105,7 +105,7 @@ A finding with no proof is a hunch. Try to prove it by writing the failing test.
 
 ### You disagree
 
-Don't drop it silently and don't fix it against your judgement. List it in the
+Don't drop it silently and don't fix it against your judgment. List it in the
 report with your reason. A human decides.
 
 ## Never
