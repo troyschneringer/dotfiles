@@ -81,7 +81,7 @@ In the order they appear in `settings.json`:
 - **Secret files:** `.env`, SSH keys, cloud credential files.
 - **Its own config:** the rules, settings, and skills in `~/.claude`.
 
-## Merging
+## Merging and rerunning CI
 
 `gh pr merge` is in neither list, so it always asks. The rules let an agent
 merge when you tell it to, and the prompt is you confirming it. Don't add it to
@@ -89,6 +89,10 @@ merge when you tell it to, and the prompt is you confirming it. Don't add it to
 what you said.
 
 `gh pr merge --admin` is denied. It skips branch protection.
+
+`gh run rerun` works the same way: it asks, and you confirm. Starting a workflow
+by hand with `gh workflow run` stays denied, because that's how deployments and
+releases get started.
 
 ## Other settings
 

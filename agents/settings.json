@@ -166,7 +166,6 @@
       "Bash(gh workflow run *)",
       "Bash(gh workflow enable *)",
       "Bash(gh workflow disable *)",
-      "Bash(gh run rerun *)",
       "Bash(gh run cancel *)",
       "Bash(gh run delete *)",
       "Bash(gh release *)",
