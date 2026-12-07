@@ -1,0 +1,5 @@
+{
+  "name": "agent-rules",
+  "description": "Guardrail hooks and skills for TDD, refactoring, design, and review.",
+  "version": "0.1.0"
+}

@@ -23,7 +23,7 @@ protected. A name with "test" or "dev" in it proves nothing.
 
 ### Never
 
-- Merge a PR. Humans merge.
+- Merge or approve a PR. Humans do both.
 - Deploy, publish, release, provision, destroy, scale, restart, or roll back
   anything. Don't change DNS, IAM, or networking. Don't rotate credentials.
 - Run `terraform apply`, `destroy`, `import`, `refresh`, or anything that changes
