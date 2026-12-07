@@ -52,7 +52,7 @@ The prompt is the backstop working.
 In the order they appear in `settings.json`:
 
 - **Git:** read, branch, stage, commit, push to `origin`.
-- **GitHub:** read and write PRs and issues. Read runs and workflows.
+- **GitHub:** read and write PRs and issues. Read and rerun CI runs.
 - **Checks:** `test`, `lint`, `typecheck`, and `build` for npm, pnpm, and yarn,
   plus the Go, Rust, and Python equivalents.
 - **Cloud, read-only:** `describe`, `list`, and `get` calls.
@@ -71,8 +71,8 @@ In the order they appear in `settings.json`:
 - **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
   deleting branches and tags.
 - **Force pushes and skipped hooks:** `--force`, `--delete`, `--no-verify`.
-- **GitHub:** approving a PR, merging past branch protection, running
-  workflows, releases, secrets, and `gh api` calls that write.
+- **GitHub:** approving a PR, merging past branch protection, releases,
+  secrets, and `gh api` calls that write.
 - **Reading secrets:** cloud secret stores, tokens, and credentials.
 - **Changing cloud resources:** create, delete, update, and the like.
 - **Changing infrastructure:** `terraform apply` and state changes, Pulumi, CDK.
