@@ -7,13 +7,13 @@ Rules, guardrails, and skills for coding agents.
 | `agents.md` | The rules every session loads: guardrails, workflow, code principles. |
 | `settings.json` | Permissions and hook wiring for Claude Code. |
 | `SETTINGS.md` | How the permissions and hooks work, and how to change them. |
-| `hooks/` | Scripts that block unsafe commands, config edits, and failing commits. |
+| `hooks/` | One script: blocks a commit when lint, typecheck, build, or test fail. |
 | `skills/` | `tdd`, `refactoring`, `design-principles`, `review-and-fix`. |
 | `github/` | Setup for agents that run in GitHub. |
 
 ## Install on your machine
 
-Needs Node 20 or newer for the hooks.
+Needs Node 20 or newer for the commit hook.
 
 Link the files into `~/.claude`. Use absolute paths. A relative link breaks
 without telling you.
@@ -42,21 +42,21 @@ means no guardrails, and nothing warns you.
 This directory is also a Claude Code plugin, carrying the hooks and skills. Use
 it for teammates, or anywhere you'd rather not link files.
 
-Use links or the plugin, not both. With both, every hook runs twice.
+Use links or the plugin, not both. With both, the commit hook runs twice.
 
 The plugin doesn't carry `agents.md` or the permission lists in `settings.json`.
 Those still need linking or copying.
 
 ## Change the rules
 
-Agents can't edit these files once they're installed. `guard-config` blocks it.
-That's deliberate.
+Edit `settings.json` to change what's allowed or denied. `SETTINGS.md` explains
+how to do that safely.
 
-- Edit them yourself, in your editor.
-- Or have an agent draft the change in a separate clone or worktree that
-  `~/.claude` doesn't link to, review it, and merge it like any other change.
+Agents are denied edits to the installed copies in `~/.claude`. If those are
+links into this directory, an agent working here can still edit the real files,
+so review every change to this directory like any other code.
 
-For hook rules, add the test first. See "Add a rule" in `SETTINGS.md`.
+To test the commit hook:
 
 ```sh
 cd hooks && npm test

@@ -4,16 +4,6 @@
     "preToolUse": [
       {
         "type": "command",
-        "bash": "node \"$HOME/.agent-rules/hooks/guard-command.mjs\"",
-        "timeoutSec": 10
-      },
-      {
-        "type": "command",
-        "bash": "node \"$HOME/.agent-rules/hooks/guard-config.mjs\"",
-        "timeoutSec": 10
-      },
-      {
-        "type": "command",
         "bash": "node \"$HOME/.agent-rules/hooks/verify-before-commit.mjs\"",
         "timeoutSec": 900
       }

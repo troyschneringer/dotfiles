@@ -1,151 +1,128 @@
 # Settings guide
 
-How `settings.json` and the hooks keep an agent inside the rules, and how to
-change them without opening a hole.
+How `settings.json` keeps an agent inside the rules, and how to change it
+without opening a hole.
 
-## Three layers
+## Where the policy lives
 
-Each layer catches what the one before it can't.
+| File | What it holds |
+|---|---|
+| `agents.md` | What's expected, and why. Nothing enforces it. |
+| `settings.json` | What's allowed and what's denied. This is the policy. Read it to know what an agent can do. |
+| `hooks/verify-before-commit.mjs` | The one thing a list can't express: run the checks, and block the commit if they fail. |
 
-| Layer | What it is | What it's for |
-|---|---|---|
-| Rules | `agents.md` | Tells the agent what's expected. Nothing enforces it. |
-| Permissions | `allow` and `deny` in `settings.json` | Decides which commands run, prompt, or are refused. |
-| Hooks | scripts in `hooks/` | Reads each command and blocks what a pattern can't describe. |
+There is no other code. If a command isn't named in `settings.json`, nothing
+else is quietly allowing or blocking it.
 
-Don't rely on one layer. The rules explain why, the permissions handle the
-common cases, and the hooks close the gaps.
+## How a command is decided
 
-## How permissions are decided
+Each command is checked against `deny`, then `allow`. The first match wins.
 
-A tool call is checked against `deny`, then `ask`, then `allow`. The first match
-wins.
+| The command matches | What happens |
+|---|---|
+| a `deny` rule | Refused. Nothing overrides it. |
+| an `allow` rule | Runs without asking. |
+| neither | You're asked. |
 
-- **Deny** always wins. Nothing in a project or a prompt can override it.
-- **Allow** runs without asking.
-- **Anything else** prompts you.
+"Neither" is the important row. A command nobody thought about gets a prompt,
+not a free pass. That's what makes a short `allow` list safe.
 
-So the safe default is already there: a command nobody thought about gets a
-prompt, not a free pass. Only add to `allow` what you'd approve every time
-without reading it.
+A line with several commands is split first. In `npm test && git push --force`,
+each half is checked on its own, and a deny on either blocks the whole line. The
+same goes for commands inside `$(...)`.
 
-Compound commands are split first. In `npm test && git push --force`, each half
-is checked on its own, and a deny on either half blocks the whole line.
+## Keep `allow` narrow
 
-## Why patterns aren't enough
+A pattern matches text. It doesn't understand the command, so a deny rule never
+covers every spelling:
 
-A pattern matches text. It doesn't understand the command.
-
-- `Bash(git push *--force*)` misses `git push -f` and `git push origin +main`.
+- `Bash(git push *--force*)` misses `git push -fu origin main`.
 - `Bash(git reset *)` misses `git -C other reset --hard`.
-- `Bash(aws * get-*)` is meant for read-only calls, and also matches
-  `aws secretsmanager get-secret-value`.
 
-You can keep adding patterns, and you'll keep missing spellings. The hooks parse
-the command instead.
+Don't try to list every spelling in `deny`. Keep `allow` narrow, so the odd
+spellings match nothing and you get asked.
 
-## The hooks
+That's why `allow` has `git push origin *` and not `git push *`. A plain push
+runs. A push with unusual flags stops and asks.
 
-All three run before the tool call and block it by exiting with code 2. The
-agent sees the reason.
+When you get a prompt for something on the never list in `agents.md`, say no.
+The prompt is the backstop working.
 
-### `guard-command`
+## What's allowed
 
-Runs before every shell command. It finds every command in the line, including
-ones inside `$(...)`, backticks, `bash -c "..."`, `eval`, `env`, and `xargs`,
-and blocks:
+In the order they appear in `settings.json`:
 
-- force pushes and remote branch deletion, in any spelling
-- discarding work: `reset`, `clean`, `restore`, checkout over changes, branch
-  and tag deletion
-- skipping hooks with `--no-verify` or `commit -n`
-- merging or approving a PR, triggering or rerunning workflows, releases,
-  `gh api` calls that write
-- any `aws`, `gcloud`, or `az` command that isn't read-only
-- reading secrets and printing tokens
-- `terraform apply`, `destroy`, `import`, `refresh`, and state changes
-- `kubectl` and `helm` commands that change a cluster
-- publishing packages or images, and deploy commands
-- `sudo`
-- piping a download into a shell
+- **Git:** read, branch, stage, commit, push to `origin`.
+- **GitHub:** read and write PRs and issues. Read runs and workflows.
+- **Checks:** `test`, `lint`, `typecheck`, and `build` for npm, pnpm, and yarn,
+  plus the Go, Rust, and Python equivalents.
+- **Cloud, read-only:** `describe`, `list`, and `get` calls.
+- **Terraform, read-only:** `fmt`, `validate`, `plan`, `show`, `output`, and
+  state reads.
 
-The rules live in `hooks/lib/command-rules.mjs`. Every rule has a test in
-`hooks/test/command-rules.test.mjs`.
+## What's denied
 
-### `guard-config`
+In the order they appear in `settings.json`:
 
-Runs before every file edit. It blocks edits to the agent's own rules,
-settings, hooks, and skills.
+- **Deleting files:** `rm` and friends. The agent asks you to delete things.
+- **Privilege, processes, and system:** `sudo`, `chmod`, `kill`, service
+  managers.
+- **A shell inside a shell:** `bash -c`, `eval`, and piping into `sh`. These
+  hide the real command from every other rule.
+- **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
+  deleting branches and tags.
+- **Force pushes and skipped hooks:** `--force`, `--delete`, `--no-verify`.
+- **GitHub:** merging or approving a PR, running workflows, releases, secrets,
+  and `gh api` calls that write.
+- **Reading secrets:** cloud secret stores, tokens, and credentials.
+- **Changing cloud resources:** create, delete, update, and the like.
+- **Changing infrastructure:** `terraform apply` and state changes, Pulumi, CDK.
+- **Changing clusters:** `kubectl` and `helm` commands that write.
+- **Publishing and deploying:** packages, images, and deploy tools.
+- **Secret files:** `.env`, SSH keys, cloud credential files.
+- **Its own config:** the rules, settings, hooks, and skills in `~/.claude`.
 
-It follows links. If `~/.claude/CLAUDE.md` is a link to a file in another
-directory, both the link and the real file are protected. That's the gap a
-path pattern like `Edit(~/.claude/CLAUDE.md)` leaves open.
+## Other settings
 
-To change the rules yourself, edit them in your editor. To have an agent draft a
-change, have it write to a separate copy and apply it yourself.
+- `defaultMode: acceptEdits` lets the agent edit files in the project without
+  asking. Shell commands still follow the lists.
+- `disableBypassPermissionsMode: disable` removes the mode that skips permission
+  checks.
 
-### `verify-before-commit`
+## The commit hook
 
-Runs before `git commit`. It finds the nearest `package.json`, runs whichever of
-`lint`, `typecheck`, `build`, and `test` it defines, and blocks the commit if
-any fail. It uses the package manager the lockfile points to.
+`hooks/verify-before-commit.mjs` runs before every `git commit`. It finds the
+nearest `package.json`, runs whichever of `lint`, `typecheck`, `build`, and
+`test` it defines, and blocks the commit if any fail. It's about 40 lines. Read
+it.
 
 Know its limits:
 
 - **Node only.** A repo without a `package.json` isn't checked. The rule in
   `agents.md` still applies there.
-- **It checks the working tree, not the staged files.** Unstaged changes are
-  included in what gets tested.
+- **It checks the working tree, not the staged files.**
 - **It runs the repo's scripts.** Read a repo's `lint`, `build`, and `test`
   scripts before letting an agent commit there. If `test` deploys something,
   this hook will run it.
-- **Every commit pays for a full run.** That's the point, but a slow suite makes
-  small commits slow. The timeout is 15 minutes.
+- **Every commit pays for a full run.** The timeout is 15 minutes.
 
-## What the hooks don't catch
+## What none of this catches
 
-They read command text. They can't see inside a script.
-
-- `./deploy.sh`, `make release`, or `npm run ship` can do anything. These prompt
-  by default because they aren't in `allow`. Read the script before you approve.
-- A database or HTTP client pointed at a real system looks the same as one
-  pointed at localhost. These prompt too.
-- A shell command can still write to a protected file, for example with `sed -i`
-  or a redirect. `guard-config` only sees the edit tools.
-- `git checkout <file>` without `--` looks like switching branches.
-- `git rebase` and `git commit --amend` are not blocked. They prompt.
-- A commit message that quotes `curl ... | sh` is blocked as if it ran it.
+- **Scripts.** `./deploy.sh`, `make release`, and `npm run ship` can do
+  anything. They prompt because they aren't in `allow`. Read the script before
+  you approve.
+- **Clients.** A database or HTTP client pointed at a real system looks the same
+  as one pointed at localhost. These prompt too.
+- **Odd spellings of denied commands.** They prompt instead of being refused.
+  See "Keep `allow` narrow".
+- **The real files behind your links.** The deny rules name the `~/.claude`
+  paths. If those are links into another directory, an agent working in that
+  directory can edit the real files. Don't run agents there unattended.
+- **`git rebase` and `git commit --amend`.** Not denied. They prompt.
 
 The real limit on what an agent can damage is the credentials it holds. Give it
 read-only cloud credentials and no production access, and the worst case is
-bounded however clever the command.
-
-## What's in `settings.json`
-
-### Allowed without asking
-
-- Git: reading, branching, staging, committing, pushing.
-- GitHub: reading and writing PRs and issues, reading runs and workflows.
-- Checks: `test`, `build`, `lint`, and `typecheck` for npm, pnpm, and yarn, plus
-  the Go, Rust, and Python equivalents.
-- Cloud: `describe`, `list`, and `get` calls, and `terraform` read commands.
-
-### Always denied
-
-- Deleting files with `rm` and friends. The agent can ask you to delete things.
-- Privilege and system changes: `sudo`, `chmod`, `kill`, service managers.
-- Destroying Git work: `reset`, `clean`, `restore`, force pushes.
-- Merging PRs, running workflows, releases, secrets.
-- Reading secrets: cloud secret stores, tokens, `.env` files, SSH keys.
-- Changing infrastructure with Terraform.
-- Editing its own config.
-
-### Other settings
-
-- `defaultMode: acceptEdits` lets the agent edit files in the project without
-  asking. Shell commands still follow the lists above.
-- `disableBypassPermissionsMode: disable` removes the mode that skips permission
-  checks.
+bounded whatever the command.
 
 ## Changing things
 
@@ -166,30 +143,31 @@ A project can add to `allow`. It can't undo a global `deny`.
 For something only you need, use `.claude/settings.local.json`. It isn't
 committed.
 
-### Add a rule
+### Add an allow rule
 
-1. Decide the layer. If a pattern describes it exactly, add it to `deny`. If it
-   has more than one spelling, add it to the hook.
-2. For a hook rule, add the commands to the `blocked` list in
-   `hooks/test/command-rules.test.mjs`. Add near misses to `allowed`.
-3. Run `npm test` in `hooks/` and watch the new cases fail.
-4. Add the rule in `hooks/lib/command-rules.mjs` until they pass.
+Only for a command you'd approve every time without reading it. Write the
+narrowest pattern that covers it. Check that no dangerous form of the command
+also matches.
+
+### Add a deny rule
+
+Add it to the right group in `deny`. Then check the `allow` list: if a broad
+allow pattern still matches other spellings of the same thing, narrow it.
 
 ### Remove a rule
 
-Ask what it was protecting before you remove it. If a rule gets in the way
-often, the fix is usually a narrower rule, not no rule.
+Ask what it was protecting first. If a rule gets in the way often, the fix is
+usually a narrower rule, not no rule.
 
 ## Check that it works
 
 After linking the files, or after any change:
 
-1. Run `npm test` in `hooks/`. Everything passes.
-2. Start a session and run `/permissions`. Your rules are listed. If the list is
+1. Start a session and run `/permissions`. Your rules are listed. If the list is
    empty, the link to `settings.json` is broken.
-3. Run `/hooks`. The three hooks are listed.
-4. Ask the agent to run `git push --force` in a scratch repo with no remote.
-   It's refused, and the refusal names the hook.
+2. Run `/hooks`. The commit hook is listed.
+3. In a scratch repo, ask the agent to run `git push --force`. Refused.
+4. Ask it to run `git push -fu origin main`. You're asked. Say no.
 5. Ask it to edit `~/.claude/CLAUDE.md`. Refused.
 6. In a Node repo with a failing test, ask it to commit. Refused, with the test
    output.
