@@ -114,7 +114,7 @@ report with your reason. A human decides.
 - Fix a finding by weakening a test, loosening a type, or silencing a linter.
 - Fold a large refactor into this PR because a reviewer asked for it.
 - Run more than three rounds.
-- Merge, unless a human told you to merge this PR.
+- Merge, unless you were told to merge this PR.
 
 ## When you're done
 

@@ -5,7 +5,7 @@ from the organization's settings, and the hard limits come from GitHub itself.
 
 | Part | Where it comes from | File |
 |---|---|---|
-| Rules | Organization custom instructions for Copilot | `org-instructions.md` |
+| Rules | Organization custom instructions for Copilot | `../agents.md` |
 | Hard limits | Organization rulesets | `rulesets.md` |
 | Skills | Two small files in each repository | `repo-pointer/` |
 
@@ -14,8 +14,9 @@ repository at once. The third is per repository.
 
 ## What an admin does
 
-1. Paste `org-instructions.md` into the organization's Copilot custom
-   instructions.
+1. Paste the whole of `../agents.md` into the organization's Copilot custom
+   instructions. There's no separate version for Copilot. Paste it again when
+   it changes.
 2. Turn on the rules in `rulesets.md`.
 3. Check that the Copilot agent's environment has no cloud credentials and no
    deploy secrets. An agent can't change what it can't reach.
