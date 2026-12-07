@@ -1,0 +1,20 @@
+{
+  "description": "Guardrails: block unsafe commands, block edits to agent config, and block commits that fail checks.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-command.mjs\"", "timeout": 10 },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/verify-before-commit.mjs\"", "timeout": 900 }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-config.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
