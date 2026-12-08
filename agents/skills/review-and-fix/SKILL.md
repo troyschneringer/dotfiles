@@ -1,12 +1,22 @@
 ---
 name: review-and-fix
-description: Review finished work and fix what the review finds. Use when the work for a task is complete - before saying it's done, before marking a PR ready for review, or when asked to review and fix a branch. Runs the full checks, reviews the whole branch diff, fixes findings, and repeats until clean.
+description: Review a PR and fix what the review finds. Use once a PR has been marked ready for review, or when asked to review and fix a branch. Do not use on a draft PR unless asked. Runs the full checks, reviews the whole branch diff, fixes findings, and repeats until clean.
 ---
 
 # Review and fix
 
 "It works" isn't done. Done means the checks pass, the change has been reviewed,
 and what the review found has been dealt with.
+
+## When to run
+
+Run this once the PR is marked ready, not before. A draft PR is still being
+worked on.
+
+- Work complete, PR still a draft: say the work is complete and stop. Don't
+  review it and don't mark it ready yourself.
+- Marked ready, by a person or by you because you were told to: start here.
+- Asked to review a draft anyway: do it. Leave it a draft when you finish.
 
 ## Before the review
 
@@ -121,7 +131,7 @@ report with your reason. A human decides.
 1. Run lint, build, and test one last time.
 2. Push.
 3. Update the PR description with the report below.
-4. Mark the PR ready for review. Stop there.
+4. Stop there. Don't merge unless you were told to.
 
 ### The report
 

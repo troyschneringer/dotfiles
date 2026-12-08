@@ -66,7 +66,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 ## Workflow
 
 1. Branch from an up-to-date main. Never commit to main.
-2. Open a draft PR with the first commit. Keep its description current.
+2. Open a PR with the first commit. ALWAYS open it as a draft. Keep its
+   description current.
 3. Work test-first: write a failing test, make it pass, then clean up. For a
    bug, write the test that reproduces it before you fix it.
 4. Before changing code that has no tests, write tests for what it does today
@@ -79,10 +80,13 @@ protected. A name with "test" or "dev" in it proves nothing.
 8. If something was already failing before you started, stop and say so.
 9. Keep refactoring and behavior changes in separate commits. A refactor that
    goes beyond the files the task touches gets its own PR.
-10. When the work is complete, review the whole diff, fix what you find, and
-    run the checks again. It isn't done until the review is clean and every
-    check passes.
-11. Mark the PR ready and stop. Merge only when you're told to.
+10. When the work is complete, say so and stop. Leave the PR as a draft. Don't
+    mark it ready yourself. The person you're working for marks it ready, or
+    tells you to.
+11. Review starts when the PR is marked ready, not before. Then review the
+    whole diff, fix what you find, and run the checks again. It isn't done
+    until the review is clean and every check passes.
+12. Merge only when you're told to.
 
 ## Code
 
@@ -108,4 +112,4 @@ above still apply.
 - `tdd`: any change in behavior.
 - `refactoring`: any change in structure that keeps behavior the same.
 - `design-principles`: a new module or interface, or choosing a pattern.
-- `review-and-fix`: when the work is complete, before you call it done.
+- `review-and-fix`: once the PR is marked ready.
