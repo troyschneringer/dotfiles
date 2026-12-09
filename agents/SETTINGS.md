@@ -26,7 +26,7 @@ Each command is checked against `deny`, then `allow`. The first match wins.
 "Neither" is the important row. A command nobody thought about gets a prompt,
 not a free pass. That's what makes a short `allow` list safe.
 
-A line with several commands is split first. In `npm test && git push --force`,
+A line with several commands is split first. In `npm test && git reset --hard`,
 each half is checked on its own, and a deny on either blocks the whole line. The
 same goes for commands inside `$(...)`.
 
@@ -35,7 +35,7 @@ same goes for commands inside `$(...)`.
 A pattern matches text. It doesn't understand the command, so a deny rule never
 covers every spelling:
 
-- `Bash(git push *--force*)` misses `git push -fu origin main`.
+- `Bash(git commit *--no-verify*)` misses `git commit -nm "message"`.
 - `Bash(git reset *)` misses `git -C other reset --hard`.
 
 Don't try to list every spelling in `deny`. Keep `allow` narrow, so the odd
@@ -51,7 +51,8 @@ The prompt is the backstop working.
 
 In the order they appear in `settings.json`:
 
-- **Git:** read, branch, stage, commit, push to `origin`.
+- **Git:** read, branch, stage, commit, rebase, push to `origin`, and force push
+  with `--force-with-lease`.
 - **GitHub:** read and write PRs and issues. Read and rerun CI runs.
 - **Checks:** `test`, `lint`, `typecheck`, and `build` for npm, pnpm, and yarn,
   plus the Go, Rust, and Python equivalents.
@@ -70,7 +71,8 @@ In the order they appear in `settings.json`:
   hide the real command from every other rule.
 - **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
   deleting branches and tags.
-- **Force pushes and skipped hooks:** `--force`, `--delete`, `--no-verify`.
+- **Force pushes to main, remote deletion, and skipped hooks:** `--force` with
+  `main` or `master`, `--delete`, `--no-verify`.
 - **GitHub:** approving a PR, merging past branch protection, releases,
   secrets, and `gh api` calls that write.
 - **Reading secrets:** cloud secret stores, tokens, and credentials.
@@ -117,7 +119,9 @@ branch. See `github/rulesets.md`.
 - **The real files behind your links.** The deny rules name the `~/.claude`
   paths. If those are links into another directory, an agent working in that
   directory can edit the real files. Don't run agents there unattended.
-- **`git rebase` and `git commit --amend`.** Not denied. They prompt.
+- **A force push from main itself.** A pattern can't see which branch you're on,
+  so `git push --force-with-lease` with no branch named is allowed anywhere.
+  Branch protection is what stops it on main. See `github/rulesets.md`.
 
 The real limit on what an agent can damage is the credentials it holds. Give it
 read-only cloud credentials and no production access, and the worst case is
@@ -164,7 +168,8 @@ After linking the files, or after any change:
 
 1. Start a session and run `/permissions`. Your rules are listed. If the list is
    empty, the link to `settings.json` is broken.
-2. In a scratch repo, ask the agent to run `git push --force`. Refused.
+2. In a scratch repo, ask the agent to run `git push --force origin main`.
+   Refused.
 3. Ask it to run `git push -fu origin main`. You're asked. Say no.
 4. Ask it to edit `~/.claude/CLAUDE.md`. Refused.
 5. In a repo with a failing test, ask it to commit. It runs the checks, sees
