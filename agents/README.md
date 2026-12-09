@@ -7,7 +7,7 @@ Rules, guardrails, and skills for coding agents.
 | `agents.md` | The rules every session loads: guardrails, workflow, code principles. |
 | `settings.json` | What an agent is allowed and denied in Claude Code. |
 | `SETTINGS.md` | How the permissions work, and how to change them. |
-| `skills/` | `tdd`, `refactoring`, `design-principles`, `review-and-fix`. |
+| `skills/` | `tdd`, `refactoring`, `design-principles`, `review-and-fix`, `refactor-slice`. |
 | `github/` | Setup for agents that run in GitHub. |
 
 ## Install on your machine
