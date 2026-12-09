@@ -15,6 +15,8 @@ protected. A name with "test" or "dev" in it proves nothing.
   hooks, destructive steps, and remote connections.
 - Branch, commit, and push. Open and update PRs and issues. A PR that builds its
   own preview environment is fine.
+- Rebase and force push your own branch. Use `--force-with-lease`, not
+  `--force`.
 - Merge a PR when you're told to merge that PR. See Merging.
 - Inspect cloud resources read-only, with read-only credentials, after checking
   which account or project you're in.
@@ -36,8 +38,9 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Change remote data: databases, buckets, queues, secrets.
 - Read secret values, tokens, or private keys, even through a `get-*` command.
   Don't print sensitive outputs or plan contents.
-- Discard or rewrite Git history or working-tree changes: no reset, clean,
-  restore, checkout over changes, branch or tag deletion, or force push.
+- Rewrite history on main, or force push to it.
+- Discard work: no reset, clean, restore, checkout over changes, or branch or
+  tag deletion.
 - Stop processes or services, change permissions or ownership, elevate
   privileges, or change system configuration.
 
