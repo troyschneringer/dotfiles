@@ -18,6 +18,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Rebase and force push your own branch. Use `--force-with-lease`, not
   `--force`.
 - Merge a PR when you're told to merge that PR. See Merging.
+- Delete a branch when the person you're working for tells you to delete that
+  branch.
 - Inspect cloud resources read-only, with read-only credentials, after checking
   which account or project you're in.
 - Run `terraform fmt`, `validate`, `plan`, `show`, `output`, and read-only state
@@ -39,8 +41,9 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Read secret values, tokens, or private keys, even through a `get-*` command.
   Don't print sensitive outputs or plan contents.
 - Rewrite history on main, or force push to it.
-- Discard work: no reset, clean, restore, checkout over changes, or branch or
-  tag deletion.
+- Discard work: no reset, clean, restore, checkout over changes, or tag
+  deletion.
+- Delete a branch nobody told you to delete. Never delete main.
 - Stop processes or services, change permissions or ownership, elevate
   privileges, or change system configuration. Making a script you wrote
   executable is fine.
