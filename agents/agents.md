@@ -42,7 +42,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Discard work: no reset, clean, restore, checkout over changes, or branch or
   tag deletion.
 - Stop processes or services, change permissions or ownership, elevate
-  privileges, or change system configuration.
+  privileges, or change system configuration. Making a script you wrote
+  executable is fine.
 
 ### Merging
 

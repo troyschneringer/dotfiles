@@ -60,13 +60,14 @@ In the order they appear in `settings.json`:
 - **Cloud, read-only:** `describe`, `list`, and `get` calls.
 - **Terraform, read-only:** `fmt`, `validate`, `plan`, `show`, `output`, and
   state reads.
+- **Scripts:** `chmod +x`. Any other `chmod` asks.
 
 ## What's denied
 
 In the order they appear in `settings.json`:
 
 - **Deleting files:** `rm` and friends. The agent asks you to delete things.
-- **Privilege, processes, and system:** `sudo`, `chmod`, `kill`, service
+- **Privilege, processes, and system:** `sudo`, `chown`, `kill`, service
   managers.
 - **A shell inside a shell:** `bash -c`, `eval`, and piping into `sh`. These
   hide the real command from every other rule.
