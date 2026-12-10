@@ -15,11 +15,13 @@ quietly allowing or blocking it.
 
 ## How a command is decided
 
-Each command is checked against `deny`, then `allow`. The first match wins.
+Each command is checked against `deny`, then `ask`, then `allow`. The first
+match wins.
 
 | The command matches | What happens |
 |---|---|
 | a `deny` rule | Refused. Nothing overrides it. |
+| an `ask` rule | You're asked, even if an `allow` rule also matches. |
 | an `allow` rule | Runs without asking. |
 | neither | You're asked. |
 
@@ -72,9 +74,9 @@ In the order they appear in `settings.json`:
 - **A shell inside a shell:** `bash -c`, `eval`, and piping into `sh`. These
   hide the real command from every other rule.
 - **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
-  deleting branches and tags.
-- **Force pushes to main, remote deletion, and skipped hooks:** `--force` with
-  `main` or `master`, `--delete`, `--no-verify`.
+  deleting tags, deleting `main` or `master`.
+- **Force pushes to main and skipped hooks:** `--force` with `main` or
+  `master`, `--mirror`, `--no-verify`.
 - **GitHub:** approving a PR, merging past branch protection, creating or
   changing releases, secrets, and `gh api` calls that write.
 - **Reading secrets:** cloud secret stores, tokens, and credentials.
@@ -93,6 +95,15 @@ merge when you tell it to, and the prompt is you confirming it. Don't add it to
 what you said.
 
 `gh pr merge --admin` is denied. It skips branch protection.
+
+## Deleting branches
+
+Branch deletion is in `ask`, local and remote. It always asks, even though
+`git push origin --delete x` would otherwise match the `git push origin *`
+allow rule. The rules let an agent delete a branch when you tell it to, and the
+prompt is you confirming it.
+
+Deleting `main` or `master` is denied. So is deleting a tag.
 
 ## Other settings
 
