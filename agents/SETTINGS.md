@@ -53,7 +53,8 @@ In the order they appear in `settings.json`:
 
 - **Git:** read, branch, stage, commit, rebase, push to `origin`, and force push
   with `--force-with-lease`.
-- **GitHub:** read and write PRs and issues. Read and rerun CI runs.
+- **GitHub:** read and write PRs and issues. Read and rerun CI runs. List and
+  view releases.
 - **Checks:** `test`, `lint`, `typecheck`, and `build` for npm, pnpm, and yarn,
   plus the Go, Rust, and Python equivalents.
 - **Cloud, read-only:** `describe`, `list`, and `get` calls.
@@ -73,8 +74,8 @@ In the order they appear in `settings.json`:
   deleting branches and tags.
 - **Force pushes to main, remote deletion, and skipped hooks:** `--force` with
   `main` or `master`, `--delete`, `--no-verify`.
-- **GitHub:** approving a PR, merging past branch protection, releases,
-  secrets, and `gh api` calls that write.
+- **GitHub:** approving a PR, merging past branch protection, creating or
+  changing releases, secrets, and `gh api` calls that write.
 - **Reading secrets:** cloud secret stores, tokens, and credentials.
 - **Changing cloud resources:** create, delete, update, and the like.
 - **Changing infrastructure:** `terraform apply` and state changes, Pulumi, CDK.
