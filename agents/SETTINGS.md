@@ -63,12 +63,14 @@ In the order they appear in `settings.json`:
 - **Terraform, read-only:** `fmt`, `validate`, `plan`, `show`, `output`, and
   state reads.
 - **Scripts:** `chmod +x`. Any other `chmod` asks.
+- **Deleting files:** `rm`, `rmdir`, and `unlink`. See Deleting files.
 
 ## What's denied
 
 In the order they appear in `settings.json`:
 
-- **Deleting files:** `rm` and friends. The agent asks you to delete things.
+- **Deleting the wrong thing:** `rm` aimed at `/`, `~`, `.`, `..`, `.git`,
+  `.claude`, or `.ssh`. Also `find -exec`, `dd`, `truncate`, and `shred`.
 - **Privilege, processes, and system:** `sudo`, `chown`, `kill`, service
   managers.
 - **A shell inside a shell:** `bash -c`, `eval`, and piping into `sh`. These
@@ -104,6 +106,20 @@ allow rule. The rules let an agent delete a branch when you tell it to, and the
 prompt is you confirming it.
 
 Deleting `main` or `master` is denied. So is deleting a tag.
+
+## Deleting files
+
+The rules let an agent delete what it created: temp files, build output,
+scratch scripts. Settings can't tell who created a file, so the written rule
+carries that part. The lists only sort by how much damage a mistake does:
+
+- Plain `rm`, `rmdir`, and `unlink` run without asking.
+- Recursive `rm`, `trash`, and `find -delete` are in `ask`. You confirm each
+  one.
+- `rm` aimed at `/`, `~`, `.`, `..`, `.git`, `.claude`, or `.ssh` is denied.
+
+A tracked file deleted by mistake comes back from Git. An untracked one
+doesn't.
 
 ## Other settings
 
