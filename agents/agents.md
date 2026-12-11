@@ -11,6 +11,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 ### You can
 
 - Read anything. Edit source locally in small, reversible changes.
+- Delete files and directories you created, directly or indirectly: temp
+  files, build output, scratch scripts, test data. Clean up after yourself.
 - Run local builds, linters, and tests, after reading their scripts for deploy
   hooks, destructive steps, and remote connections.
 - Branch, commit, and push. Open and update PRs and issues. A PR that builds its
@@ -44,6 +46,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Discard work: no reset, clean, restore, checkout over changes, or tag
   deletion.
 - Delete a branch nobody told you to delete. Never delete main.
+- Delete a file you didn't create, unless the task is to remove it. Not sure
+  whether you created it? Leave it and say so.
 - Stop processes or services, change permissions or ownership, elevate
   privileges, or change system configuration. Making a script you wrote
   executable is fine.
