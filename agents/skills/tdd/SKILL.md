@@ -1,11 +1,14 @@
 ---
 name: tdd
-description: Test-driven development. Use for any change in behavior - a new feature, a bug fix, or a change to how existing code behaves - and before touching code that has no tests. Covers red-green-refactor, writing missing tests first, and committing in small steps.
+description: Test-driven development. Use for any change in behavior - a new feature, a bug fix, or a change to how existing code behaves - and before touching code that has no tests. Covers red-green-refactor, writing missing tests first, and committing in small steps. Not for Terraform.
 ---
 
 # Test-driven development
 
 No production code without a failing test that asks for it.
+
+Terraform is the exception. Don't write tests for it. Check it with
+`terraform fmt`, `validate`, and `plan`.
 
 ## The loop
 
