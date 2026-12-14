@@ -63,6 +63,7 @@ from the context that wrote it. Look for:
 
 - **Correctness:** wrong logic, missed edge cases, unhandled errors, races.
 - **Tests:** behavior with no test, tests that can't fail, tests of internals.
+  Terraform with no test is not a finding.
 - **Security:** unchecked input, secrets in code, missing permission checks.
 - **Design:** see the `design-principles` skill.
 - **Scope:** changes the task didn't ask for.

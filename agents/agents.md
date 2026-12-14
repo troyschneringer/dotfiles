@@ -83,6 +83,9 @@ protected. A name with "test" or "dev" in it proves nothing.
    bug, write the test that reproduces it before you fix it.
 4. Before changing code that has no tests, write tests for what it does today
    and commit them on their own.
+
+   Terraform is the exception to 3 and 4. Don't write tests for it. Check it
+   with `terraform fmt`, `validate`, and `plan`.
 5. Make many small commits, not one large one. Each commit does one thing.
 6. Before EVERY commit, run every check the repo has: lint, typecheck, build,
    and test. Any failure at all, DO NOT commit. Fix it first.
@@ -120,7 +123,7 @@ If you have these skills, load the one that fits before you start that kind of
 work. They go deeper than the rules above. If you don't have them, the rules
 above still apply.
 
-- `tdd`: any change in behavior.
+- `tdd`: any change in behavior. Not for Terraform.
 - `refactoring`: any change in structure that keeps behavior the same.
 - `design-principles`: a new module or interface, or choosing a pattern.
 - `review-and-fix`: once the PR is marked ready.
