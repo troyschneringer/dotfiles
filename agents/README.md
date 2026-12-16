@@ -12,6 +12,8 @@ Rules, guardrails, and skills for coding agents.
 
 ## Install on your machine
 
+### Claude Code
+
 Link the files into `~/.claude`. Use absolute paths. A relative link breaks
 without telling you.
 
@@ -32,6 +34,33 @@ a real file with settings you want, merge them in first.
 
 Then follow "Check that it works" in `SETTINGS.md`. Don't skip it. A broken link
 means no guardrails, and nothing warns you.
+
+### Copilot CLI
+
+Link the rules and skills into `~/.copilot`. Same rule: absolute paths.
+
+```sh
+RULES="$(pwd)"   # run from this directory
+
+ln -sfn "$RULES/agents.md" ~/.copilot/copilot-instructions.md
+
+mkdir -p ~/.copilot/skills
+for skill in "$RULES"/skills/*/; do
+  ln -sfn "${skill%/}" ~/.copilot/skills/
+done
+```
+
+Skills you already have in `~/.copilot/skills` stay where they are.
+
+There is nothing to link for `settings.json`. Copilot CLI has no file of allow
+and deny rules that you write yourself. It asks before it runs a command, and
+remembers what you approve per repository. So in Copilot the written rules are
+the only guardrail. Read each prompt before you approve it, and don't start it
+with `--allow-all` or `--yolo`.
+
+To check it: start `copilot`, run `/skills`, and look for the four skills.
+Then ask it what its rules say about merging a PR. If it can't answer from
+`agents.md`, the link is broken.
 
 ## Install as a plugin
 
