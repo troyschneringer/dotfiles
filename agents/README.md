@@ -7,50 +7,46 @@ Rules, guardrails, and skills for coding agents.
 | `agents.md` | The rules every session loads: guardrails, workflow, code principles. |
 | `settings.json` | What an agent is allowed and denied in Claude Code. |
 | `SETTINGS.md` | How the permissions work, and how to change them. |
+| `setup.sh` | Links all of this into Claude Code or Copilot CLI. |
 | `skills/` | `tdd`, `refactoring`, `design-principles`, `review-and-fix`. |
 | `github/` | Setup for agents that run in GitHub. |
 
 ## Install on your machine
 
-### Claude Code
-
-Link the files into `~/.claude`. Use absolute paths. A relative link breaks
-without telling you.
+Run `setup.sh` with the agents you use:
 
 ```sh
-RULES="$(pwd)"   # run from this directory
-
-ln -sfn "$RULES/agents.md"     ~/.claude/CLAUDE.md
-ln -sfn "$RULES/settings.json" ~/.claude/settings.json
-
-mkdir -p ~/.claude/skills
-for skill in "$RULES"/skills/*/; do
-  ln -sfn "${skill%/}" ~/.claude/skills/
-done
+./setup.sh claude
+./setup.sh copilot
+./setup.sh claude copilot
 ```
 
-`ln -sfn` replaces a link that's already there. If `~/.claude/settings.json` is
-a real file with settings you want, merge them in first.
+It links the files in this directory into the agent's config directory. Run it
+again whenever a skill is added or the directory moves. It replaces its own
+links. It won't replace a real file: it stops and tells you which one.
+
+The links point at the copy the script lives in. Run it from the checkout you
+want live, not from a worktree or a scratch clone.
+
+Edits to a file that's already linked need nothing. The link points at the
+file, so the change is live.
+
+| Target | What gets linked |
+|---|---|
+| `claude` | `agents.md` to `~/.claude/CLAUDE.md`, `settings.json` to `~/.claude/settings.json`, each skill into `~/.claude/skills/`. |
+| `copilot` | `agents.md` to `~/.copilot/copilot-instructions.md`, each skill into `~/.copilot/skills/`. |
+
+Skills you already have in those directories stay where they are.
+
+### Claude Code
+
+If `~/.claude/settings.json` is a real file with settings you want, merge them
+into `settings.json` here first, then move the old file away.
 
 Then follow "Check that it works" in `SETTINGS.md`. Don't skip it. A broken link
 means no guardrails, and nothing warns you.
 
 ### Copilot CLI
-
-Link the rules and skills into `~/.copilot`. Same rule: absolute paths.
-
-```sh
-RULES="$(pwd)"   # run from this directory
-
-ln -sfn "$RULES/agents.md" ~/.copilot/copilot-instructions.md
-
-mkdir -p ~/.copilot/skills
-for skill in "$RULES"/skills/*/; do
-  ln -sfn "${skill%/}" ~/.copilot/skills/
-done
-```
-
-Skills you already have in `~/.copilot/skills` stay where they are.
 
 There is nothing to link for `settings.json`. Copilot CLI has no file of allow
 and deny rules that you write yourself. It asks before it runs a command, and
@@ -92,5 +88,4 @@ The directory is self-contained. Nothing in it refers to a person or a machine.
    out first with `git subtree split --prefix=<path to this directory>` and push
    the result.
 3. Replace `OWNER/agent-rules` in `github/` with the real repository name.
-4. Point your machine's links at a clone of the new repository, so there's one
-   source.
+4. Run `setup.sh` from a clone of the new repository, so there's one source.
