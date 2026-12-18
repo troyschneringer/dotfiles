@@ -59,6 +59,7 @@ In the order they appear in `settings.json`:
   view releases.
 - **Checks:** `test`, `lint`, `typecheck`, and `build` for npm, pnpm, and yarn,
   plus the Go, Rust, and Python equivalents.
+- **Dependencies:** `npm ci`, `npm install`, and `npm update`.
 - **Cloud, read-only:** `describe`, `list`, and `get` calls.
 - **Terraform, read-only:** `fmt`, `validate`, `plan`, `show`, `output`, and
   state reads.
@@ -76,7 +77,7 @@ In the order they appear in `settings.json`:
 - **A shell inside a shell:** `bash -c`, `eval`, and piping into `sh`. These
   hide the real command from every other rule.
 - **Discarding Git work:** `reset`, `clean`, `restore`, checkout over changes,
-  deleting tags, deleting `main` or `master`.
+  deleting tags, deleting or resetting `main` or `master`.
 - **Force pushes to main and skipped hooks:** `--force` with `main` or
   `master`, `--mirror`, `--no-verify`.
 - **GitHub:** approving a PR, merging past branch protection, creating or
@@ -106,6 +107,16 @@ allow rule. The rules let an agent delete a branch when you tell it to, and the
 prompt is you confirming it.
 
 Deleting `main` or `master` is denied. So is deleting a tag.
+
+## Resetting branches
+
+`git switch -C` and `git checkout -B` point an existing branch at another
+commit. Whatever was only on that branch is gone. Both are in `ask`: the rules
+let an agent reset a branch when you tell it to, and the prompt is you
+confirming it. Follow it with `git push --force-with-lease` to update the PR.
+
+Resetting `main` or `master` this way is denied. `git reset` is denied
+everywhere.
 
 ## Deleting files
 

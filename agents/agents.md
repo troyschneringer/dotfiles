@@ -22,6 +22,8 @@ protected. A name with "test" or "dev" in it proves nothing.
 - Merge a PR when you're told to merge that PR. See Merging.
 - Delete a branch when the person you're working for tells you to delete that
   branch.
+- Reset a branch to another commit when the person you're working for tells
+  you to reset that branch. Never main.
 - Inspect cloud resources read-only, with read-only credentials, after checking
   which account or project you're in.
 - Run `terraform fmt`, `validate`, `plan`, `show`, `output`, and read-only state
@@ -44,7 +46,7 @@ protected. A name with "test" or "dev" in it proves nothing.
   Don't print sensitive outputs or plan contents.
 - Rewrite history on main, or force push to it.
 - Discard work: no reset, clean, restore, checkout over changes, or tag
-  deletion.
+  deletion. Resetting a branch you were told to reset is fine.
 - Delete a branch nobody told you to delete. Never delete main.
 - Delete a file you didn't create, unless the task is to remove it. Not sure
   whether you created it? Leave it and say so.
