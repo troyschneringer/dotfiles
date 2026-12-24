@@ -28,7 +28,7 @@ worked on.
 
 ## The loop
 
-Up to THREE rounds.
+Up to TWO rounds.
 
 1. **Review** the whole branch diff against its base. Not only the last commit.
 2. **Sort** each finding. See the next section.
@@ -36,7 +36,7 @@ Up to THREE rounds.
 4. **Check.** Lint, build, and test pass.
 5. **Go again.** Review the new diff. Fixes can introduce problems.
 
-Stop when a round finds nothing to fix. If round three still has findings, stop
+Stop when a round finds nothing to fix. If round two still has findings, stop
 anyway and report them. Don't keep going.
 
 ## The reviewer
@@ -124,7 +124,7 @@ report with your reason. A human decides.
 - Mark a finding resolved without a change or a stated reason.
 - Fix a finding by weakening a test, loosening a type, or silencing a linter.
 - Fold a large refactor into this PR because a reviewer asked for it.
-- Run more than three rounds.
+- Run more than two rounds.
 - Merge, unless you were told to merge this PR.
 
 ## When you're done
@@ -139,7 +139,7 @@ report with your reason. A human decides.
 ```markdown
 ## Review
 
-Rounds: 2 of 3. Final round clean.
+Rounds: 2 of 2. Final round clean.
 
 ### Fixed
 - `src/cart.js:42` Total ignored the discount when the cart was empty.
@@ -157,5 +157,5 @@ Rounds: 2 of 3. Final round clean.
 lint, build, test: passing
 ```
 
-Leave out sections that are empty. If round three ended with findings still
+Leave out sections that are empty. If round two ended with findings still
 open, say so at the top.
